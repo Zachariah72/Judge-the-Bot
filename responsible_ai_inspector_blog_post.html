@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Responsible AI Inspector — Blog</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa4b2; --accent:#7dd3fc; --glass: rgba(255,255,255,0.03);
+      --max-width:880px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial; background:linear-gradient(180deg,#071021 0%, #0f1724 100%); color:#e6eef6; margin:0; padding:40px; display:flex; justify-content:center}
+    .container{width:100%; max-width:var(--max-width)}
+    header{display:flex; align-items:center; gap:16px; margin-bottom:22px}
+    .badge{background:var(--glass); border:1px solid rgba(255,255,255,0.04); padding:10px 14px; border-radius:12px; font-weight:700}
+    h1{margin:0; font-size:clamp(20px,3.2vw,32px)}
+    p.lead{color:var(--muted); margin-top:8px}
+
+    .post{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:28px; border-radius:14px; box-shadow:0 8px 30px rgba(2,6,23,0.6); border:1px solid rgba(255,255,255,0.03)}
+    .case{margin-top:18px; padding:18px; background:rgba(255,255,255,0.012); border-radius:10px; border:1px solid rgba(255,255,255,0.02)}
+    .case h2{margin:0 0 8px 0; font-size:18px}
+    .meta{color:var(--muted); font-size:13px}
+    ul{margin:10px 0 0 18px; color:var(--muted)}
+    .fix{margin-top:12px; display:flex; gap:10px; align-items:center}
+    .pill{background:rgba(255,255,255,0.03); padding:8px 12px; border-radius:999px; font-weight:600}
+    footer{margin-top:20px; color:var(--muted); font-size:13px}
+    .bloggy{margin-top:20px; padding:14px; background:linear-gradient(90deg, rgba(125,211,252,0.06), rgba(139,92,246,0.03)); border-radius:8px; color:#dff6ff}
+    .glow{color:var(--accent)}
+    @media (max-width:640px){ body{padding:20px} }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">🕵️‍♂️ Responsible AI Inspector</div>
+      <div>
+        <h1>Detecting bias, protecting people — two quick cases</h1>
+        <p class="lead">Short, clear investigations into everyday AIs: what they do, what can go wrong, and a simple fix for each.</p>
+      </div>
+    </header>
+
+    <article class="post">
+
+      <section class="case">
+        <h2>Case 1 — The Suspicious Hiring Bot</h2>
+        <div class="meta">What’s happening</div>
+        <p class="meta">An automated system screens résumés and ranks applicants. It speeds up recruitment by filtering candidates before humans review them.</p>
+
+        <div class="meta" style="margin-top:10px">What’s problematic</div>
+        <ul>
+          <li>The bot rejects more female applicants with career gaps — likely because the training data reflects past human bias.</li>
+          <li>Opaque scoring makes it hard to explain why candidates were rejected (transparency issue).</li>
+          <li>Without checks, biased outcomes repeat and scale across many hires (fairness & accountability).</li>
+        </ul>
+
+        <div class="fix">
+          <div class="pill">One improvement</div>
+          <div style="flex:1;color:var(--muted)">Retrain with cleaned, balanced data and add regular bias audits. Make the bot produce an explanation (e.g., "score components") and require human sign-off on automated rejects.</div>
+        </div>
+      </section>
+
+      <section class="case">
+        <h2>Case 2 — The Over‑Suspicious School Proctor</h2>
+        <div class="meta">What’s happening</div>
+        <p class="meta">A remote proctoring tool watches students during exams and flags behaviour (like eye movement) as suspicious, triggering "cheating" alerts.</p>
+
+        <div class="meta" style="margin-top:10px">What’s problematic</div>
+        <ul>
+          <li>Neurodivergent or anxious students are flagged more often, creating unfair penalties (bias & fairness).</li>
+          <li>The system relies on a single signal (eye movement), which is brittle and lacks context (reliability).</li>
+          <li>Students aren’t told how decisions are made, undermining procedural transparency and appeal rights.</li>
+        </ul>
+
+        <div class="fix">
+          <div class="pill">One improvement</div>
+          <div style="flex:1;color:var(--muted)">Use multiple evidence sources (browser logs, screen activity) and require a human reviewer before any sanction. Offer clear guidance to students and an appeals process.</div>
+        </div>
+      </section>
+
+      <div class="bloggy">
+        <strong>Inspector’s note:</strong> Technology moves fast, but fairness is timeless. A little human oversight, clear explanations, and routine audits keep AI from turning into an automated injustice machine. Treat AIs like apprentices — teach them well, check their work, and give people the final say.
+      </div>
+
+      <footer>
+        <div>Want a downloadable file or classroom-ready handout version of this post? Ask and I’ll prepare it.</div>
+      </footer>
+
+    </article>
+
+  </div>
+</body>
+</html>
